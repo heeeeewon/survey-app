@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b3d40" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Daejin Survey" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Daejin International Student Health Survey</title>
+  <link rel="manifest" href="manifest.webmanifest?v=20260618-pwa-new-sheet" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20260618-pwa-new-sheet" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20260618-pwa-new-sheet" />
+  <link rel="stylesheet" href="styles.css?v=20260618-pwa-new-sheet" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <h1 id="appTitle"></h1>
+        <p id="appSubtitle"></p>
+      </div>
+      <div class="controls">
+        <label><span data-ui="language"></span><select id="languageSelect"></select></label>
+        <label class="group-control"><span data-ui="participantGroup"></span><select id="groupSelect"></select></label>
+      </div>
+    </header>
+    <div class="progress"><span id="progressLabel"></span><div><i id="progressBar"></i></div></div>
+    <form id="surveyForm"></form>
+    <section class="download-panel">
+      <h2 data-ui="responses"></h2>
+      <p id="responseCount"></p>
+      <div class="actions">
+        <button type="button" id="downloadCsv"></button>
+        <button type="button" id="downloadJson"></button>
+        <a id="downloadHtml" download="daejin_multilingual_health_survey.html"></a>
+        <button type="button" id="clearResponses" class="danger"></button>
+      </div>
+    </section>
+  </main>
+  <script src="survey-data.js?v=20260618-pwa-new-sheet"></script>
+  <script src="config.js?v=20260618-pwa-new-sheet"></script>
+  <script src="app.js?v=20260618-pwa-new-sheet"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js?v=20260618-pwa-new-sheet").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
