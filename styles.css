@@ -14,6 +14,12 @@ p{margin:0}
 .progress{position:sticky;top:0;z-index:10;display:grid;gap:8px;margin:18px 0 24px;padding:12px 0;background:#eef3f1;font-weight:700}
 .progress div{height:10px;background:#d4dfdb;border-radius:999px;overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:#216b61}
+.install-prompt{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 12px;padding:14px 16px;border:1px solid #bfd8d1;border-radius:8px;background:#f7fcfa;color:#1f2925;box-shadow:0 8px 22px #173d3710}
+.install-prompt[hidden]{display:none}
+.install-prompt strong{display:block;color:#173d37;font-size:16px;margin-bottom:2px}
+.install-prompt p{font-size:14px;color:#4c5d58}
+.install-actions{display:flex;gap:8px;flex:0 0 auto}
+.install-actions button{min-height:40px;padding:9px 13px}
 .card{background:#fff;border:1px solid #d7e0dd;border-radius:8px;margin:18px 0;padding:22px;box-shadow:0 8px 22px #173d3710}
 .card h2{margin:0 0 10px;font-size:23px;color:#173d37;overflow-wrap:anywhere}
 .intro{color:#4c5d58;margin-bottom:14px;overflow-wrap:anywhere}
@@ -92,6 +98,9 @@ button:disabled{opacity:.62;cursor:not-allowed}
 .page-actions button{min-width:96px}
 @media(max-width:640px){
   .progress{margin:12px -12px 18px;padding:10px 12px}
+  .install-prompt{display:grid;grid-template-columns:1fr;margin:12px 0;padding:12px}
+  .install-actions{display:grid;grid-template-columns:1fr 1fr}
+  .install-actions button{width:100%}
   .card{margin:14px -2px;padding:14px}
   .card h2{font-size:21px}
   .item{padding:15px 0}

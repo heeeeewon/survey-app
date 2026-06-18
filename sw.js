@@ -1,11 +1,11 @@
-const CACHE_NAME = "daejin-survey-pwa-20260618-new-sheet";
+const CACHE_NAME = "daejin-survey-pwa-20260618-install-help";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=20260618-pwa-new-sheet",
-  "./survey-data.js?v=20260618-pwa-new-sheet",
-  "./config.js?v=20260618-pwa-new-sheet",
-  "./app.js?v=20260618-pwa-new-sheet",
+  "./styles.css?v=20260618-pwa-install-help",
+  "./survey-data.js?v=20260618-pwa-install-help",
+  "./config.js?v=20260618-pwa-install-help",
+  "./app.js?v=20260618-pwa-install-help",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

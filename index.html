@@ -9,10 +9,10 @@
   <meta name="apple-mobile-web-app-title" content="Daejin Survey" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Daejin International Student Health Survey</title>
-  <link rel="manifest" href="manifest.webmanifest?v=20260618-pwa-new-sheet" />
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20260618-pwa-new-sheet" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20260618-pwa-new-sheet" />
-  <link rel="stylesheet" href="styles.css?v=20260618-pwa-new-sheet" />
+  <link rel="manifest" href="manifest.webmanifest?v=20260618-pwa-install-help" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20260618-pwa-install-help" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20260618-pwa-install-help" />
+  <link rel="stylesheet" href="styles.css?v=20260618-pwa-install-help" />
 </head>
 <body>
   <main class="shell">
@@ -26,6 +26,16 @@
         <label class="group-control"><span data-ui="participantGroup"></span><select id="groupSelect"></select></label>
       </div>
     </header>
+    <section id="pwaInstallPrompt" class="install-prompt" hidden>
+      <div>
+        <strong id="pwaInstallTitle">앱처럼 사용하기</strong>
+        <p id="pwaInstallText">Android는 Chrome 메뉴에서 앱 설치, iPhone은 Safari 공유 버튼에서 홈 화면에 추가를 선택해 주세요.</p>
+      </div>
+      <div class="install-actions">
+        <button type="button" id="pwaInstallButton" hidden>앱 설치</button>
+        <button type="button" id="pwaDismissButton" class="secondary">닫기</button>
+      </div>
+    </section>
     <div class="progress"><span id="progressLabel"></span><div><i id="progressBar"></i></div></div>
     <form id="surveyForm"></form>
     <section class="download-panel">
@@ -39,13 +49,13 @@
       </div>
     </section>
   </main>
-  <script src="survey-data.js?v=20260618-pwa-new-sheet"></script>
-  <script src="config.js?v=20260618-pwa-new-sheet"></script>
-  <script src="app.js?v=20260618-pwa-new-sheet"></script>
+  <script src="survey-data.js?v=20260618-pwa-install-help"></script>
+  <script src="config.js?v=20260618-pwa-install-help"></script>
+  <script src="app.js?v=20260618-pwa-install-help"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20260618-pwa-new-sheet").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20260618-pwa-install-help").catch(() => {});
       });
     }
   </script>

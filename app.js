@@ -6,6 +6,7 @@ let lang = localStorage.getItem("survey_lang") || "ko";
 let surveyStarted = false;
 let pendingResponseId = null;
 let currentPage = 0;
+let deferredInstallPrompt = null;
 const rtlLangs = new Set(["ur"]);
 const COUNTRY_CODES = "AF AX AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BQ BA BW BV BR IO BN BG BF BI CV KH CM CA KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF TF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT HM VA HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF MK MP NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA GS SS ES LK SD SR SJ SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UM UY UZ VU VE VN VG VI WF EH YE ZM ZW".split(" ");
 const landingCopy = {
@@ -1389,6 +1390,80 @@ function showValidationToast(msg){
   setTimeout(() => div.remove(), 3600);
 }
 
+function isStandaloneMode(){
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+function deviceInstallMessage(){
+  const ua = navigator.userAgent || "";
+  const isIos = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  const isSafari = /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(ua);
+  if(isIos && isSafari){
+    return {
+      title: "iPhone에서 앱처럼 사용하기",
+      text: "Safari 하단 공유 버튼을 누른 뒤 '홈 화면에 추가'를 선택하세요. 추가 후에는 홈 화면 아이콘으로 실행해야 앱처럼 보입니다."
+    };
+  }
+  if(isIos){
+    return {
+      title: "iPhone 안내",
+      text: "iPhone에서는 Safari로 이 주소를 다시 연 뒤 공유 버튼 > 홈 화면에 추가를 선택하세요. 카카오톡/Chrome 안에서는 앱 설치가 제한될 수 있습니다."
+    };
+  }
+  if(isAndroid){
+    return {
+      title: "Android에서 앱처럼 사용하기",
+      text: deferredInstallPrompt ? "아래 '앱 설치' 버튼을 누르세요. 설치 후 홈 화면 아이콘으로 실행하면 앱처럼 열립니다." : "Chrome 오른쪽 위 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요."
+    };
+  }
+  return {
+    title: "앱처럼 사용하기",
+    text: "휴대폰의 Chrome 또는 Safari에서 열고 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요."
+  };
+}
+
+function updatePwaInstallPrompt(){
+  const box = document.getElementById("pwaInstallPrompt");
+  if(!box) return;
+  if(isStandaloneMode() || sessionStorage.getItem("pwa_install_dismissed") === "1"){
+    box.hidden = true;
+    return;
+  }
+  const title = document.getElementById("pwaInstallTitle");
+  const text = document.getElementById("pwaInstallText");
+  const install = document.getElementById("pwaInstallButton");
+  const dismiss = document.getElementById("pwaDismissButton");
+  const copy = deviceInstallMessage();
+  title.textContent = copy.title;
+  text.textContent = copy.text;
+  install.hidden = !deferredInstallPrompt;
+  install.onclick = async () => {
+    if(!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice.catch(() => null);
+    deferredInstallPrompt = null;
+    updatePwaInstallPrompt();
+  };
+  dismiss.onclick = () => {
+    sessionStorage.setItem("pwa_install_dismissed", "1");
+    box.hidden = true;
+  };
+  box.hidden = false;
+}
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  updatePwaInstallPrompt();
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  sessionStorage.setItem("pwa_install_dismissed", "1");
+  updatePwaInstallPrompt();
+});
+
 function render(){
   document.body.classList.toggle("is-landing", !surveyStarted);
   renderUiText();
@@ -1412,6 +1487,7 @@ function render(){
   }
   renderResponseCount();
   downloadHtmlLink();
+  updatePwaInstallPrompt();
 }
 document.getElementById("downloadCsv").onclick = downloadCsv;
 document.getElementById("downloadJson").onclick = downloadJson;
